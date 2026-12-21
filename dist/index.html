@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Straighten angled QR photos and recover the code privately on your device."><title>AngleFix QR — Straighten the shot</title><link rel="stylesheet" href="style.css"><script defer src="jsQR.js"></script><script defer src="warp.js"></script><script defer src="sample.js"></script><script defer src="app.js"></script><script defer src="camera.js"></script><script defer src="film.js"></script><script defer src="navigation.js"></script><script defer src="motion.js"></script></head>
+<body>
+<a class="skip" href="#workbench">Skip to the workbench</a>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="scan" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5m0 8v5h-5m-8 0H3v-5"/><path d="m8 8 8-1-1 9-7-1z"/></symbol>
+<symbol id="ar" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+<symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 15v5h16v-5"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+<symbol id="camera-icon" viewBox="0 0 24 24"><path d="M5 6h3l1.5-2h5L16 6h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+</svg>
+<div class="shell">
+<header class="site-nav">
+<a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>AngleFix<small>QR</small></a>
+<nav aria-label="Main navigation"><a href="#workbench">Scanner</a><button type="button" id="nav-demo">Try demo</button><a href="#how-it-works">How it works</a></nav>
+<button type="button" class="nav-camera" data-open-camera>Use camera <svg><use href="#camera-icon"/></svg></button>
+</header>
+<main>
+<section class="cinema" id="cinema" aria-labelledby="headline">
+<div class="hero">
+<div class="showcase">
+<h1 id="headline"><span>Bad angle. </span><span>Better </span><em>scan.</em></h1>
+<div class="photo-stack">
+<button id="hero-photo" class="photo-card" type="button" aria-label="Choose a photo">
+<svg viewBox="0 0 72 56" aria-hidden="true"><rect x="3" y="3" width="66" height="50" rx="9"/><circle cx="48" cy="19" r="6"/><path d="M9 45 27 26l11 14 8-7 18 14"/></svg><span>Choose photo</span>
+</button>
+<div class="back-card" aria-hidden="true"><span>FRAME</span><div></div><b>01</b></div>
+<figure class="film"><div class="filmhead"><span><i></i> ANGLE PREVIEW</span><button class="filmplay" id="filmplay" type="button" disabled>Play</button></div>
+<div class="filmstage"><video id="film" muted playsinline preload="auto" poster="film-poster.webp" aria-label="Silent video of an angled QR code straightening into a square"><source src="reframe.mp4" type="video/mp4"></video><span id="filmstep" class="filmstep">01 / ANGLED INPUT</span></div>
+<div class="filmcontrols"><input id="timeline" type="range" min="0" max="1000" step="1" value="0" aria-label="Scrub the QR preview"><span class="filmcaption">Scroll or drag</span></div></figure>
+</div>
+<button class="flip" id="preview-toggle" type="button" aria-pressed="false" aria-label="Toggle straightened QR preview" disabled><span class="flip-body"><i></i></span><span class="flip-label">Straighten</span></button>
+<div class="camera-stack"><div class="qr-tile" aria-hidden="true"><svg viewBox="0 0 44 44"><path d="M2 2h13v13H2zm27 0h13v13H29zM2 29h13v13H2zM21 2v9m-3 10H8m13-6v10m10-3v9m11-10h-6m-14 9v12m11-5h9m-20-9h6m10 0v5"/></svg></div><div class="glass-tile" aria-hidden="true"></div>
+<button id="hero-camera" type="button" class="camera-tile" data-open-camera><svg><use href="#camera-icon"/></svg><span>Use camera</span></button></div>
+</div>
+<div class="hero-copy"><p>Rescue slanted QR codes from projectors, posters, and signs. No app to install.</p>
+<a href="#workbench" class="hero-link">Open the scanner <svg><use href="#ar"/></svg></a>
+<button type="button" id="hero-demo" class="demo-link">Try the sample photo</button></div>
+</div></section>
+<section id="workbench" aria-labelledby="wb-title">
+<div class="section-head"><div><p class="over">01 / WORKBENCH</p><h2 id="wb-title">Recover a QR code</h2></div><p class="privacy"><svg><use href="#lock"/></svg> Photos stay on this device</p></div>
+<div class="grid">
+<section class="panel source" aria-labelledby="source-title">
+<div class="panel-head"><div><p class="over">INPUT</p><h3 id="source-title">Your photo</h3></div><button type="button" id="sample" class="button secondary">Try a sample</button></div>
+<div class="drop" id="drop"><span class="drop-icon"><svg><use href="#camera-icon"/></svg></span><strong>Start with a photo</strong><p>Use your camera without leaving AngleFix, or choose an existing photo.</p><div class="input-modes"><button type="button" id="camera-start" class="button primary"><svg><use href="#camera-icon"/></svg> Use camera</button><button type="button" id="pick" class="button secondary"><svg><use href="#upload"/></svg> Choose photo</button></div></div>
+<input type="file" id="file" accept="image/*" hidden><input type="file" id="native-camera" accept="image/*" capture="environment" hidden>
+<section id="camera" class="camera" aria-labelledby="camera-title" hidden><div class="camera-head"><h4 id="camera-title">Camera</h4><button type="button" class="button secondary small" id="camera-close">Close camera</button></div><div class="viewfinder" id="viewfinder" hidden><video id="camera-video" autoplay muted playsinline aria-label="Live camera preview"></video><span class="frameguide" aria-hidden="true"></span></div><p id="camera-status" role="status"></p><div class="input-modes"><button type="button" id="capture" class="button primary" disabled><svg><use href="#camera-icon"/></svg> Take photo</button><button type="button" id="native-start" class="button secondary" hidden>Open device camera</button></div></section>
+<div id="editor" hidden>
+<div class="editor-toolbar"><button type="button" id="change" class="button secondary small">Change photo</button><button type="button" id="camera-again" class="button secondary small"><svg><use href="#camera-icon"/></svg> Use camera</button><button type="button" id="rotate" class="button secondary small">Rotate 90°</button><button id="samplepoints" class="button secondary small" type="button" hidden>Mark sample corners</button></div>
+<p id="hint" aria-live="polite"></p>
+<div class="canvas-stage" id="canvas-stage"><canvas id="photo" aria-label="Photo editor. Mark four corners clockwise from top left. Select a corner below to refine it. Use arrows and Enter with the keyboard." tabindex="0"></canvas><div id="loupe" class="loupe" aria-hidden="true" hidden><canvas id="magnifier" width="196" height="196"></canvas><span id="loupe-label">4×</span></div></div>
+<div class="precision"><div id="corner-select" class="corner-select" role="group" aria-label="Select a corner to refine"><button type="button" data-corner="0" aria-pressed="false" disabled>1 · TL</button><button type="button" data-corner="1" aria-pressed="false" disabled>2 · TR</button><button type="button" data-corner="2" aria-pressed="false" disabled>3 · BR</button><button type="button" data-corner="3" aria-pressed="false" disabled>4 · BL</button></div><button type="button" class="button secondary small" id="zoom" aria-label="Magnifier zoom, 4 times">Zoom 4×</button></div>
+<div class="corner-actions"><button type="button" id="undo" class="button secondary small" disabled>Undo</button><button type="button" id="reset" class="button secondary small" disabled>Reset corners</button><button type="button" id="straighten" class="button primary small" disabled>Straighten &amp; scan <svg><use href="#ar"/></svg></button></div>
+<details><summary>Tips for marking corners</summary><p>Press and drag to aim with the magnifier, then lift to place the point. Mark the outside edge of the dark QR pattern, not the white margin. Select a numbered corner to refine it, or drag its marker. Use the arrow keys to aim and Enter to place a point. Hold Shift for bigger steps.</p></details>
+</div>
+<p id="error" class="error" role="alert" hidden></p>
+</section>
+<section class="panel output" aria-labelledby="out-title">
+<div class="panel-head"><div><p class="over">OUTPUT</p><h3 id="out-title">Scan result</h3></div><span id="state" class="state">Waiting for photo</span></div>
+<div class="result" id="result" aria-live="polite"><p id="message">Choose a photo to try a normal scan first. If that fails, mark the corners to rescue it.</p><p id="comparison" class="comparison" hidden></p><canvas id="flat" aria-label="Straightened QR image" hidden></canvas><a id="save-png" class="button secondary small" download="anglescan-straightened.png" hidden>Download straightened PNG</a><div id="decoded" hidden><p id="data-label">Recovered content</p><div id="payload"></div><div class="result-actions"><button id="copy" type="button" class="button secondary small">Copy result</button><a id="open" class="button secondary small" rel="noopener noreferrer" target="_blank" hidden>Open link <svg><use href="#ar"/></svg></a></div><p id="copyfeedback" aria-live="polite"></p></div></div>
+</section>
+</div>
+</section>
+<section class="limits" id="how-it-works"><p class="over">02 / GOOD TO KNOW</p><h2>What straightening can fix</h2><p>AngleFix corrects a skewed shape. It can’t recover missing detail. If the code is cropped, blurred, too small, or covered by glare, take another photo with the full QR in frame.</p></section>
+</main>
+<footer><strong>AngleFix QR</strong><span>Local processing · Links never open automatically</span></footer>
+</div><nav class="mobile-dock" aria-label="Mobile quick actions">
+<button type="button" id="dock-photo"><svg><use href="#upload"/></svg><span>Photos</span></button>
+<button type="button" data-open-camera class="dock-camera"><svg><use href="#camera-icon"/></svg><span>Camera</span></button>
+<button type="button" id="dock-demo"><svg><use href="#scan"/></svg><span>Demo</span></button>
+</nav>
+</body></html>
